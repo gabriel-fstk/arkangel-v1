@@ -1,0 +1,139 @@
+### Signup
+POST http://localhost:4000/api/auth/signup
+Content-Type: application/json
+
+{
+  "email": "testuser@example.com",
+  "password": "Senha123!",
+  "name": "Test User"
+}
+
+### Login
+POST http://localhost:4000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "testuser@example.com",
+  "password": "Senha123!"
+}
+
+
+### Refresh Token
+POST http://localhost:4000/api/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ZTg0OGNjMC1hZTkwLTQwYTMtYTM5Ny0yNDJhZDlkZjNhYWYiLCJlbWFpbCI6InRlc3R1c2VyQGV4YW1wbGUuY29tIiwiaWF0IjoxNzY0MjkyNzU1LCJleHAiOjE3NjQ4OTc1NTV9.Oc0yvHY-hZwV4WfNKKUTPVSmXauZf6a-U9iaVvGtJ70"
+}
+
+### Get Profile (protected)
+GET http://localhost:4000/api/auth/profile
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ZTg0OGNjMC1hZTkwLTQwYTMtYTM5Ny0yNDJhZDlkZjNhYWYiLCJlbWFpbCI6InRlc3R1c2VyQGV4YW1wbGUuY29tIiwiaWF0IjoxNzY0MjkyNzU1LCJleHAiOjE3NjQzNzkxNTV9.Zy5zyNHCUvjO8OJNwShFqYfYJcwwf39TBhI4XXNH3xw
+
+### Create Child
+POST http://localhost:4000/api/children
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2ZTg0OGNjMC1hZTkwLTQwYTMtYTM5Ny0yNDJhZDlkZjNhYWYiLCJlbWFpbCI6InRlc3R1c2VyQGV4YW1wbGUuY29tIiwiaWF0IjoxNzY0MjkyNzU1LCJleHAiOjE3NjQzNzkxNTV9.Zy5zyNHCUvjO8OJNwShFqYfYJcwwf39TBhI4XXNH3xw
+
+{
+  "name": "Criança Teste",
+  "birth_date": "2015-01-01",
+  "initials": "CT",
+  "screen_time_today": 0,
+  "status": "active"
+}
+
+### Get All Children
+GET http://localhost:4000/api/children
+Authorization: Bearer {{accessToken}}
+
+### Update Child
+PATCH http://localhost:4000/api/children/{{childId}}
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "name": "Criança Teste Editada"
+}
+
+### Delete Child
+DELETE http://localhost:4000/api/children/{{childId}}
+Authorization: Bearer {{accessToken}}
+
+### Create Device
+POST http://localhost:4000/api/devices
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "child_id": "{{childId}}",
+  "name": "Tablet",
+  "type": "tablet",
+  "status": "online",
+  "battery": 100,
+  "ip_address": "192.168.1.10"
+}
+
+### Get All Devices
+GET http://localhost:4000/api/devices
+Authorization: Bearer {{accessToken}}
+
+### Delete Device
+DELETE http://localhost:4000/api/devices/{{deviceId}}
+Authorization: Bearer {{accessToken}}
+
+### Create Rule
+POST http://localhost:4000/api/rules
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "name": "Bloquear Pornografia",
+  "category": "adult",
+  "enabled": true,
+  "pattern": "*porn*",
+  "action": "BLOCK"
+}
+
+### Get All Rules
+GET http://localhost:4000/api/rules
+Authorization: Bearer {{accessToken}}
+
+### Toggle Rule
+PATCH http://localhost:4000/api/rules/{{ruleId}}/toggle
+Authorization: Bearer {{accessToken}}
+
+### Delete Rule
+DELETE http://localhost:4000/api/rules/{{ruleId}}
+Authorization: Bearer {{accessToken}}
+
+### Create Activity
+POST http://localhost:4000/api/activities
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "child_id": "{{childId}}",
+  "device_id": "{{deviceId}}",
+  "domain": "youtube.com",
+  "category": "video",
+  "action": "ALLOW",
+  "type": "access"
+}
+
+### Get All Activities
+GET http://localhost:4000/api/activities
+Authorization: Bearer {{accessToken}}
+
+### Get Settings
+GET http://localhost:4000/api/settings
+Authorization: Bearer {{accessToken}}
+
+### Update Settings
+PATCH http://localhost:4000/api/settings
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "theme": "dark"
+}

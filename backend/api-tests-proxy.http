@@ -1,0 +1,196 @@
+#
+# Proxy Simulation Tests
+### Teste: domínio permitido
+POST http://localhost:4000/api/proxy/simulate-proxy
+Content-Type: application/json
+
+{
+  "url": "http://example.com/path",
+  "method": "GET",
+  "headers": {
+    "User-Agent": "TestAgent"
+  },
+  "body": null
+}
+
+### Teste: domínio bloqueado
+POST http://localhost:4000/api/proxy/simulate-proxy
+Content-Type: application/json
+
+{
+  "url": "http://sitebloqueado.com/algumacoisa",
+  "method": "GET",
+  "headers": {},
+  "body": null
+}
+
+### Teste: domínio de alerta
+POST http://localhost:4000/api/proxy/simulate-proxy
+Content-Type: application/json
+
+{
+  "url": "http://sitealerta.com/",
+  "method": "POST",
+  "headers": {},
+  "body": { "foo": "bar" }
+}
+
+### Teste: erro de payload
+POST http://localhost:4000/api/proxy/simulate-proxy
+Content-Type: application/json
+
+{
+  "method": "GET"
+}
+### API Test Collection for Parental Control Backend
+
+# Auth
+POST http://localhost:4000/api/auth/signup
+Content-Type: application/json
+
+{
+  "email": "testuser@example.com",
+  "password": "TestPassword123!",
+  "name": "Test User"
+}
+
+###
+POST http://localhost:4000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "testuser@example.com",
+  "password": "TestPassword123!"
+}
+
+> {% set accessToken = response.body.data.accessToken %}
+> {% set refreshToken = response.body.data.refreshToken %}
+
+###
+POST http://localhost:4000/api/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{refreshToken}}"
+}
+
+###
+POST http://localhost:4000/api/auth/logout
+Authorization: Bearer {{accessToken}}
+
+###
+# Children CRUD
+GET http://localhost:4000/api/children
+Authorization: Bearer {{accessToken}}
+
+###
+POST http://localhost:4000/api/children
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "name": "Child One",
+  "birth_date": "2015-06-01",
+  "initials": "CO",
+  "screen_time_today": 0,
+  "status": "active"
+}
+
+###
+PUT http://localhost:4000/api/children/{{childId}}
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "name": "Child One Updated"
+}
+
+###
+DELETE http://localhost:4000/api/children/{{childId}}
+Authorization: Bearer {{accessToken}}
+
+###
+# Devices CRUD
+GET http://localhost:4000/api/devices
+Authorization: Bearer {{accessToken}}
+
+###
+POST http://localhost:4000/api/devices
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "name": "Device 1",
+  "type": "smartphone",
+  "child_id": "{{childId}}",
+  "status": "online",
+  "battery": 100,
+  "last_seen": "2025-11-28T12:00:00Z",
+  "ip_address": "192.168.1.10"
+}
+
+###
+DELETE http://localhost:4000/api/devices/{{deviceId}}
+Authorization: Bearer {{accessToken}}
+
+###
+# Rules CRUD
+GET http://localhost:4000/api/rules
+Authorization: Bearer {{accessToken}}
+
+###
+POST http://localhost:4000/api/rules
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "name": "No YouTube",
+  "description": "Block YouTube access",
+  "category": "Content Filter",
+  "appliedTo": ["{{childId}}"],
+  "enabled": true,
+  "action": "BLOCK"
+}
+
+###
+PATCH http://localhost:4000/api/rules/{{ruleId}}/toggle
+Authorization: Bearer {{accessToken}}
+
+###
+DELETE http://localhost:4000/api/rules/{{ruleId}}
+Authorization: Bearer {{accessToken}}
+
+###
+# Activities
+GET http://localhost:4000/api/activities
+Authorization: Bearer {{accessToken}}
+
+###
+POST http://localhost:4000/api/activities
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "childId": "{{childId}}",
+  "deviceId": "{{deviceId}}",
+  "domain": "youtube.com",
+  "category": "Video",
+  "action": "blocked",
+  "type": "blocked"
+}
+
+###
+# Settings
+GET http://localhost:4000/api/settings
+Authorization: Bearer {{accessToken}}
+
+###
+PUT http://localhost:4000/api/settings
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "emailNotifications": true,
+  "contentBlockAlerts": true
+}
+
