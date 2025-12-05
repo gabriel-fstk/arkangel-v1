@@ -35,4 +35,4 @@ Sistema completo de controle parental: monitore, filtre e gerencie o uso de inte
 - Proxy cloud/remoto
 
 ---
-Consulte os arquivos em /docs `QUICK_START.md`, `PROJECT_README.md` e `IMPLEMENTATION_SUMMARY.md` para detalhes técnicos e exemplos de uso.
+Consulte os arquivos em /docs `QUICK_START.md` e `PROJECT_README.md` para detalhes técnicos e exemplos de uso.
